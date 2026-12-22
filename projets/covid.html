@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préparation au COVID-19 au Cameroun · Benjamin Dama</title>
+<meta name="description" content="Évaluation de la préparation de 73 districts et délégations régionales de santé du Cameroun face au COVID-19 : restructuration des données Kobo, scores par pilier, limites et code Python.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/source-serif-4-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Benjamin Dama</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../#travaux" aria-current="page">Travaux</a>
+      <a href="../#parcours">Parcours</a>
+      <a class="opt" href="../#publications">Publications</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<div class="case-hero-band">
+<div class="wrap">
+  <header class="case-hero">
+    <a class="back" href="../#travaux">← Tous les travaux</a>
+    <p class="eyebrow">Étude 02 · Préparation aux urgences</p>
+    <h1>Préparation du système de santé camerounais face au COVID-19</h1>
+    <p class="lead">Le score moyen de préparation des districts et délégations régionales passe de 49,3&nbsp;% avant mars 2020 à 66,5&nbsp;% au moment de l'enquête. La surveillance a le plus progressé, la prise en charge des cas le moins.</p>
+
+    <dl class="factsheet">
+      <div><dt>Type d'étude</dt><dd>Enquête d'évaluation, déclarative</dd></div>
+      <div><dt>Unités</dt><dd>73 structures&nbsp;: 64 districts de santé et 9 délégations régionales</dd></div>
+      <div><dt>Collecte</dt><dd>KoboToolbox, octobre 2024 à mars 2025</dd></div>
+      <div><dt>Outils</dt><dd>Python (pandas), API Kobo, fonction serverless</dd></div>
+    </dl>
+  </header>
+</div>
+</div>
+<div class="wrap">
+
+  <div class="case">
+    <nav class="toc" aria-label="Sommaire">
+      <ol>
+        <li><a href="#contexte">Contexte</a></li>
+        <li><a href="#question">Question</a></li>
+        <li><a href="#donnees">Données et méthode</a></li>
+        <li><a href="#resultats">Résultats</a></li>
+        <li><a href="#direct">Données en direct</a></li>
+        <li><a href="#limites">Limites</a></li>
+        <li><a href="#code">Code</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+
+      <section id="contexte">
+        <h2>Contexte</h2>
+        <p>La pandémie de COVID-19 a mis à l'épreuve la capacité des systèmes de santé à coordonner, surveiller, prendre en charge et approvisionner. Pour savoir où en est le Cameroun, une enquête a interrogé les responsables des districts de santé et des délégations régionales. Pour chaque question, le répondant décrivait deux situations&nbsp;: avant mars 2020, puis au moment de l'enquête.</p>
+        <p>J'ai pris en charge l'analyse des données dans le cadre de mon activité au CCOUSP.</p>
+      </section>
+
+      <section id="question">
+        <h2>Question de recherche</h2>
+        <p class="question">Quel était le niveau de préparation des structures sanitaires intermédiaires et périphériques avant la pandémie, et dans quels domaines a-t-il progressé depuis&nbsp;?</p>
+      </section>
+
+      <section id="donnees">
+        <h2>Données et méthode</h2>
+
+        <h3>Remettre les données dans la forme prévue par le protocole</h3>
+        <p>Le protocole prévoyait un outil par niveau de la pyramide sanitaire. Sur le terrain, un seul formulaire Kobo a servi pour tous les répondants. L'export brut ne correspondait donc pas à une ligne par structure. Avant tout calcul, j'ai reconstruit cette structure en trois règles, validées une à une&nbsp;:</p>
+        <ol>
+          <li>retirer les répondants du volet «&nbsp;district&nbsp;» dont la fonction relève d'une formation sanitaire (21 fiches)&nbsp;;</li>
+          <li>garder un seul répondant par district, le chef de district en priorité, puis le chef de bureau santé, puis la fiche la plus complète&nbsp;;</li>
+          <li>garder une seule délégation par région. Le Sud-Ouest n'a pas de répondant régional.</li>
+        </ol>
+        <p>On passe ainsi de 105 fiches à 73 structures&nbsp;: 64 districts et 9 délégations régionales.</p>
+
+        <h3>Calcul des scores</h3>
+        <p>Les 27 questions sont regroupées en six piliers. Chaque réponse est codée Oui = 1, Partiellement = 0,5, Non = 0. Le score d'un pilier est la moyenne de ses questions, exprimée en pourcentage. Le score global est la moyenne des piliers renseignés. Une structure est jugée inadéquate sous 50&nbsp;%, modérément préparée entre 50 et 79&nbsp;%, adéquate à partir de 80&nbsp;%.</p>
+      </section>
+
+      <section id="resultats">
+        <h2>Résultats</h2>
+
+        <h3>Tous les piliers progressent, à des rythmes très différents</h3>
+        <p>La surveillance gagne 36 points et atteint 94,5&nbsp;%&nbsp;: la définition de cas et les outils de surveillance du COVID-19 sont désormais disponibles presque partout. La coordination progresse de 22 points. La prise en charge des cas reste le point faible, avec 50&nbsp;% au moment de l'enquête.</p>
+
+        <figure class="figure">
+          <h4>Score moyen de préparation par pilier</h4>
+          <ul class="legend"><li><i style="background:var(--terra)"></i>Avant mars 2020</li><li><i style="background:var(--accent)"></i>Au moment de l'enquête</li></ul>
+          <div class="chart" id="fig-piliers"></div>
+          <figcaption>Score en pourcentage, moyenne sur les structures ayant répondu. Les lignes pointillées marquent les seuils de 50 et 80&nbsp;%. Le pilier «&nbsp;équipes d'intervention rapide&nbsp;» n'est renseigné que par 23 structures.</figcaption>
+        </figure>
+
+        <h3>Moins de structures insuffisamment préparées</h3>
+        <p>Avant la pandémie, près de la moitié des structures (36 sur 73) avaient un score inférieur à 50&nbsp;%. Elles ne sont plus que 16. Le nombre de structures jugées adéquates double, de 9 à 18.</p>
+
+        <figure class="figure">
+          <h4>Répartition des structures selon le niveau de préparation</h4>
+          <ul class="legend">
+            <li><i class="sq" style="background:var(--seq-1)"></i>Inadéquat (moins de 50&nbsp;%)</li>
+            <li><i class="sq" style="background:var(--seq-2)"></i>Modéré (50 à 79&nbsp;%)</li>
+            <li><i class="sq" style="background:var(--seq-3)"></i>Adéquat (80&nbsp;% et plus)</li>
+          </ul>
+          <div class="chart" id="fig-categories"></div>
+        </figure>
+
+        <h3>Une moyenne qui cache des reculs</h3>
+        <p>Le score global augmente en moyenne de 17 points (médiane&nbsp;: 11 points). Mais 15 structures sur 73 déclarent une situation moins bonne qu'avant la pandémie, et 2 n'ont pas changé. La progression est la plus forte dans l'Adamaoua et l'Ouest. Le Nord reste sous le seuil de 50&nbsp;%. Les effectifs par région sont faibles (3 à 11 structures)&nbsp;: ces écarts régionaux décrivent l'échantillon, ils ne permettent pas de classer les régions.</p>
+
+        <figure class="figure">
+          <h4>Score global moyen par région</h4>
+          <ul class="legend"><li><i style="background:var(--terra)"></i>Avant mars 2020</li><li><i style="background:var(--accent)"></i>Au moment de l'enquête</li></ul>
+          <div class="chart" id="fig-regions"></div>
+          <figcaption>Moyenne des districts et de la délégation régionale de chaque région. Régions triées par score au moment de l'enquête.</figcaption>
+        </figure>
+      </section>
+
+      <section id="direct">
+        <h2>Données en direct</h2>
+        <p>Les résultats ci-dessus sont figés sur la base de référence de 73 structures. Le module ci-dessous interroge le formulaire Kobo par une fonction Python hébergée avec le site et recalcule les scores à la demande. Le jeton d'accès reste côté serveur, et seuls des agrégats sont renvoyés au navigateur.</p>
+        <div class="live" id="live">
+          <div class="status"><span class="dot" id="live-dot"></span><span id="live-status">Connexion à l'API…</span></div>
+          <div class="chart" id="fig-live" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <section id="limites">
+        <h2>Limites</h2>
+        <ul>
+          <li><b>Une situation «&nbsp;avant&nbsp;» reconstituée de mémoire.</b> La situation d'avant mars 2020 est décrite plusieurs années après. Le biais de mémoire peut accentuer ou atténuer l'écart.</li>
+          <li><b>Des réponses déclaratives.</b> Aucun score n'a été vérifié sur place.</li>
+          <li><b>Des choix de restructuration.</b> Le retrait des profils de formation sanitaire et la sélection d'un répondant par district modifient les résultats. Ces règles sont documentées dans le code et peuvent être rediscutées.</li>
+          <li><b>Une couverture incomplète.</b> Aucun répondant de niveau national, pas de délégation régionale pour le Sud-Ouest, et un pilier «&nbsp;équipes d'intervention rapide&nbsp;» renseigné par 23 structures seulement. La capacité des laboratoires n'a pas été collectée.</li>
+          <li><b>Un pilier surveillance réduit à une seule question.</b> Son score de 94,5&nbsp;% reflète la disponibilité des outils, pas la qualité de la surveillance.</li>
+        </ul>
+      </section>
+
+      <section id="code">
+        <h2>Code et reproductibilité</h2>
+        <p>Le script de restructuration applique les trois règles ci-dessus et calcule les scores par pilier. Les données brutes contiennent des noms de structures et des fonctions&nbsp;: elles ne sont pas publiées.</p>
+        <a class="code-link" href="../code/01_restructuration_nrd.py">
+          <code>01_restructuration_nrd.py</code>
+          <small>Python · pandas</small>
+        </a>
+      </section>
+
+      <div class="next-case">
+        <p class="eyebrow">Étude suivante</p>
+        <a href="ame.html">Facteurs associés à la non-pratique de l'allaitement maternel exclusif</a>
+      </div>
+    </article>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Benjamin Dama</span>
+    <span><a href="mailto:damabenjamin7@gmail.com">damabenjamin7@gmail.com</a></span>
+  </div>
+</footer>
+
+<script src="../assets/js/charts.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var fr = Charts.fr;
+  var tableAB = function (first) {
+    return [
+      { label: first, get: function (r) { return r.label; } },
+      { label: "Structures", num: true, get: function (r) { return r.n; } },
+      { label: "Avant (%)", num: true, get: function (r) { return fr(r.a); } },
+      { label: "Enquête (%)", num: true, get: function (r) { return fr(r.b); } },
+      { label: "Écart (points)", num: true, get: function (r) { return (r.b - r.a >= 0 ? "+" : "") + fr(r.b - r.a); } }
+    ];
+  };
+
+  /* Base de référence : 73 structures */
+  var piliers = [
+    { label: "Score global", a: 49.3, b: 66.5, n: 73, bold: true },
+    { label: "Coordination", a: 38.7, b: 60.7, n: 73 },
+    { label: "Surveillance", a: 58.9, b: 94.5, n: 73 },
+    { label: "Équipes d'intervention rapide", a: 65.7, b: 82.2, n: 23 },
+    { label: "Points d'entrée", a: 50.4, b: 60.2, n: 72 },
+    { label: "Prise en charge des cas", a: 42.1, b: 50.0, n: 73 },
+    { label: "Logistique", a: 51.9, b: 61.8, n: 73 }
+  ];
+  var optsAB = { aName: "Avant mars 2020", bName: "Au moment de l'enquête", thresholds: [50, 80], labelWidth: 210 };
+
+  Charts.dumbbell(document.getElementById("fig-piliers"), piliers,
+    Object.assign({ aria: "Score de préparation par pilier, avant et après", table: tableAB("Pilier") }, optsAB));
+
+  Charts.stack(document.getElementById("fig-categories"), [
+    { label: "Avant mars 2020", parts: [36, 28, 9] },
+    { label: "Au moment de l'enquête", parts: [16, 39, 18] }
+  ], {
+    names: ["Inadéquat", "Modéré", "Adéquat"],
+    colors: ["var(--seq-1)", "var(--seq-2)", "var(--seq-3)"],
+    textOn: ["#1b1d21", "#1b1d21", "#ffffff"],
+    labelWidth: 170,
+    aria: "Répartition des structures par niveau de préparation",
+    table: [
+      { label: "Période", get: function (r) { return r.label; } },
+      { label: "Inadéquat", num: true, get: function (r) { return r.parts[0]; } },
+      { label: "Modéré", num: true, get: function (r) { return r.parts[1]; } },
+      { label: "Adéquat", num: true, get: function (r) { return r.parts[2]; } }
+    ]
+  });
+
+  var regions = [
+    { label: "Adamaoua", a: 54.9, b: 90.0, n: 5 },
+    { label: "Est", a: 61.5, b: 77.4, n: 5 },
+    { label: "Nord-Ouest", a: 60.7, b: 69.3, n: 10 },
+    { label: "Extrême-Nord", a: 48.9, b: 67.0, n: 10 },
+    { label: "Littoral", a: 49.4, b: 65.9, n: 9 },
+    { label: "Ouest", a: 36.4, b: 64.7, n: 7 },
+    { label: "Sud", a: 41.3, b: 62.5, n: 3 },
+    { label: "Sud-Ouest", a: 51.0, b: 61.9, n: 8 },
+    { label: "Centre", a: 49.2, b: 61.5, n: 11 },
+    { label: "Nord", a: 30.0, b: 49.3, n: 5 }
+  ];
+  Charts.dumbbell(document.getElementById("fig-regions"), regions,
+    Object.assign({ aria: "Score global moyen par région", table: tableAB("Région"), labelWidth: 150 }, { aName: optsAB.aName, bName: optsAB.bName, thresholds: [50, 80] }));
+
+  /* Module en direct : /api/preparation (voir api/README.md) */
+  var dot = document.getElementById("live-dot"), status = document.getElementById("live-status");
+  var ctrl = new AbortController();
+  setTimeout(function () { ctrl.abort(); }, 12000);
+  fetch("/api/preparation", { signal: ctrl.signal, headers: { "Accept": "application/json" } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      if (d.source && d.source !== "kobo") throw new Error("reference");
+      dot.classList.add("ok");
+      var when = d.mise_a_jour ? new Date(d.mise_a_jour).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" }) : "date inconnue";
+      status.textContent = "Kobo · " + d.n_structures + " structures · mis à jour le " + when;
+      var rows = [{ label: "Score global", a: d.global.avant, b: d.global.apres, n: d.n_structures, bold: true }]
+        .concat(d.piliers.map(function (p) { return { label: p.nom, a: p.avant, b: p.apres, n: p.n_apres != null ? p.n_apres : p.n }; }));
+      Charts.dumbbell(document.getElementById("fig-live"), rows,
+        Object.assign({ aria: "Scores recalculés à partir de Kobo", table: tableAB("Pilier") }, optsAB));
+    })
+    .catch(function () {
+      status.textContent = "API indisponible pour le moment : les résultats de référence ci-dessus restent valables.";
+    });
+});
+</script>
+</body>
+</html>

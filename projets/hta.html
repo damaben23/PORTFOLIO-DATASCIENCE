@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pression artérielle et adiposité à Kaélé · Benjamin Dama</title>
+<meta name="description" content="Étude transversale chez 82 adultes en surpoids ou obèses à Kaélé : quels indices d'adiposité sont liés à la pression artérielle ? Méthode, résultats, limites et code Python.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/source-serif-4-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Benjamin Dama</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../#travaux" aria-current="page">Travaux</a>
+      <a href="../#parcours">Parcours</a>
+      <a class="opt" href="../#publications">Publications</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<div class="case-hero-band">
+<div class="wrap">
+  <header class="case-hero">
+    <a class="back" href="../#travaux">← Tous les travaux</a>
+    <p class="eyebrow">Étude 01 · Épidémiologie nutritionnelle</p>
+    <h1>Pression artérielle, indices d'adiposité et métaux lourds chez l'adulte en surpoids à Kaélé</h1>
+    <p class="lead">Chez 82 adultes en surpoids ou obèses, l'indice de masse corporelle est le seul indice d'adiposité qui reste associé à la pression artérielle quand on compare les indices entre eux.</p>
+
+    <dl class="factsheet">
+      <div><dt>Type d'étude</dt><dd>Transversale analytique</dd></div>
+      <div><dt>Population</dt><dd>82 adultes, IMC ≥ 25 kg/m², Kaélé (Extrême-Nord)</dd></div>
+      <div><dt>Méthodes</dt><dd>Spearman, Mann-Whitney, khi-deux, régression linéaire hiérarchique</dd></div>
+      <div><dt>Outils</dt><dd>SPSS 25, puis reproduction complète en Python</dd></div>
+    </dl>
+  </header>
+</div>
+</div>
+<div class="wrap">
+
+  <div class="case">
+    <nav class="toc" aria-label="Sommaire">
+      <ol>
+        <li><a href="#contexte">Contexte</a></li>
+        <li><a href="#question">Question</a></li>
+        <li><a href="#donnees">Données et méthode</a></li>
+        <li><a href="#resultats">Résultats</a></li>
+        <li><a href="#limites">Limites</a></li>
+        <li><a href="#code">Code</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+
+      <section id="contexte">
+        <h2>Contexte</h2>
+        <p>L'excès de poids est un facteur de risque reconnu de l'hypertension artérielle. Les indices qui le mesurent ne disent pourtant pas tous la même chose. L'IMC rapporte le poids à la taille. Le rapport tour de taille sur tour de hanche (RTH) renseigne sur la graisse abdominale. L'indice d'adiposité corporelle (IAC) estime la masse grasse à partir du tour de hanche et de la taille.</p>
+        <p>Ce travail de mémoire, mené à Kaélé dans l'Extrême-Nord du Cameroun, compare ces indices chez des adultes déjà en surpoids. Il explore aussi la teneur en métaux lourds (cadmium, manganèse, plomb) d'aliments consommés localement. Il a donné lieu à un <a href="https://doi.org/10.47363/JFTNS/2026(8)239">article publié en 2026</a>.</p>
+      </section>
+
+      <section id="question">
+        <h2>Question de recherche</h2>
+        <p class="question">Chez l'adulte en surpoids ou obèse, quel indice d'adiposité est lié à la pression artérielle systolique et diastolique, une fois les autres indices pris en compte&nbsp;?</p>
+      </section>
+
+      <section id="donnees">
+        <h2>Données et méthode</h2>
+        <p>La base de saisie compte 99 participants. Le mémoire en retient 82 après retrait des fiches incomplètes. Un participant n'a pas de mesure de pression artérielle dans le fichier de saisie&nbsp;: les analyses sur la pression portent donc sur 81 personnes.</p>
+        <ul>
+          <li><b>Mesures</b>&nbsp;: poids, taille, tours de taille et de hanche, pression artérielle systolique (PAS) et diastolique (PAD), questionnaire sur le mode de vie et l'alimentation.</li>
+          <li><b>Hypertension</b>&nbsp;: classement de la pression artérielle en six stades, de «&nbsp;optimale&nbsp;» à «&nbsp;HTA grade III&nbsp;».</li>
+          <li><b>Liens entre indices et pression</b>&nbsp;: corrélations de Spearman, puis trois modèles de régression linéaire emboîtés. On entre l'IAC, puis l'IMC, puis le RTH, et on teste ce que chaque indice ajoute au précédent.</li>
+          <li><b>Contrôles</b>&nbsp;: colinéarité (facteurs d'inflation de la variance), normalité des résidus.</li>
+        </ul>
+        <p>Les analyses ont d'abord été faites sous SPSS. Je les ai ensuite reprises intégralement en Python à partir du seul fichier de saisie. Ce travail de reproduction a fait apparaître des écarts entre le fichier de saisie et la base SPSS, décrits plus bas.</p>
+      </section>
+
+      <section id="resultats">
+        <h2>Résultats</h2>
+
+        <h3>Près d'un participant sur deux est hypertendu</h3>
+        <p>La pression systolique médiane est de 133 mmHg (Q1-Q3&nbsp;: 117,5 à 146,5) et la diastolique de 85 mmHg (77 à 94,5). L'hypertension est présente chez 38 participants sur 81, soit 46,9&nbsp;%, sans différence entre hommes et femmes (OR 1,00&nbsp;; IC 95&nbsp;% 0,41 à 2,44).</p>
+
+        <figure class="figure">
+          <h4>Répartition des participants selon le stade de pression artérielle</h4>
+          <p class="sub">Pourcentage des participants, n = 81. En orange, les stades d'hypertension.</p>
+          <div class="chart" id="fig-stades"></div>
+        </figure>
+
+        <h3>La pression monte avec la classe d'IMC</h3>
+        <p>La proportion d'hypertendus passe de 30&nbsp;% chez les personnes en surpoids à 65&nbsp;% en cas d'obésité modérée, puis à 75&nbsp;% et plus dans les classes supérieures. Les deux classes les plus élevées ne comptent que 8 et 6 personnes&nbsp;: ces pourcentages sont donc fragiles.</p>
+
+        <figure class="figure">
+          <h4>Proportion d'hypertendus selon la classe d'IMC</h4>
+          <p class="sub">Pourcentage d'hypertendus dans chaque classe</p>
+          <div class="chart" id="fig-hta-imc"></div>
+          <figcaption>Khi-deux = 13,9&nbsp;; ddl = 3&nbsp;; p = 0,003. Au moins un effectif théorique est inférieur à 5&nbsp;: le test est donné à titre indicatif.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <h4>Pression artérielle moyenne selon la classe d'IMC</h4>
+          <ul class="legend"><li><i style="background:var(--terra)"></i>Systolique (PAS)</li><li><i style="background:var(--accent)"></i>Diastolique (PAD)</li></ul>
+          <div class="chart" id="fig-pa-imc"></div>
+          <figcaption>Moyennes en mmHg. ANOVA&nbsp;: PAS, p = 0,026&nbsp;; PAD, p = 0,002. Kruskal-Wallis concordant (p = 0,044 et 0,004).</figcaption>
+        </figure>
+
+        <h3>L'IMC est le seul indice associé à la pression dans les modèles</h3>
+        <p>Dans le modèle complet, chaque point d'IMC supplémentaire est associé à une PAS plus élevée de 1,37 mmHg (IC 95&nbsp;% 0,26 à 2,49&nbsp;; p = 0,016) et à une PAD plus élevée de 1,45 mmHg (p &lt; 0,001), à IAC et RTH égaux. L'ajout de l'IMC améliore nettement les deux modèles. L'IAC et le RTH n'apportent rien de significatif.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption class="note" style="caption-side:bottom;text-align:left;padding-top:8px">Modèle 3 (IAC + IMC + RTH), n = 81. B&nbsp;: variation de la pression en mmHg pour une unité de l'indice. Les IC à 95&nbsp;% de la PAD ne sont pas reportés dans les sorties disponibles.</caption>
+            <thead><tr><th>Indice</th><th class="num">B (PAS)</th><th class="num">IC 95&nbsp;% (PAS)</th><th class="num">p</th><th class="num">B (PAD)</th><th class="num">p</th></tr></thead>
+            <tbody>
+              <tr><td><b>IMC</b> (kg/m²)</td><td class="num"><b>1,37</b></td><td class="num">0,26 à 2,49</td><td class="num"><b>0,016</b></td><td class="num"><b>1,45</b></td><td class="num"><b>&lt; 0,001</b></td></tr>
+              <tr><td>IAC (%)</td><td class="num">−0,17</td><td class="num">−1,00 à 0,67</td><td class="num">0,694</td><td class="num">0,33</td><td class="num">0,190</td></tr>
+              <tr><td>RTH</td><td class="num">21,18</td><td class="num">−24,86 à 67,23</td><td class="num">0,362</td><td class="num">12,57</td><td class="num">0,370</td></tr>
+              <tr><td>R² du modèle</td><td class="num">0,131</td><td></td><td></td><td class="num">0,211</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="keyresult">
+          <p><b>Ce que j'en retiens.</b> L'IMC, mesure la plus simple, est aussi celle qui suit le mieux la pression artérielle dans cet échantillon. Le modèle n'explique toutefois que 13&nbsp;% de la variance de la PAS et 21&nbsp;% de celle de la PAD&nbsp;: d'autres facteurs, non mesurés ici, pèsent davantage.</p>
+          <p>Un indice mérite une analyse à part&nbsp;: le tour de taille seul, absent des modèles du mémoire, montre les corrélations les plus fortes avec la pression (rho = 0,48 pour la PAS et 0,54 pour la PAD, p &lt; 0,001). C'est la prochaine piste à explorer.</p>
+        </div>
+
+        <h3>Métaux lourds</h3>
+        <p>Trente échantillons d'aliments ont été dosés. Le cadmium a une teneur médiane de 0,25 mg/100 g (29 échantillons quantifiables) et le manganèse de 0,28 mg/100 g. Le plomb est resté sous la limite de quantification dans tous les échantillons. Le fichier de saisie ne relie pas les échantillons aux participants&nbsp;: les analyses d'apport en métaux du mémoire ne peuvent pas être reproduites à partir de ce fichier, et je ne les présente pas ici.</p>
+      </section>
+
+      <section id="limites">
+        <h2>Limites</h2>
+        <ul>
+          <li><b>Petit effectif et devis transversal.</b> Avec 81 personnes, la puissance est limitée. Les associations observées ne disent rien du sens de la relation.</li>
+          <li><b>Un IAC peu fiable.</b> En reprenant les calculs, j'ai constaté que l'IAC du fichier de saisie avait été calculé avec une taille déduite du poids, et non avec la taille mesurée. Douze tailles saisies dépassent par ailleurs 2 mètres. L'absence d'association avec l'IAC doit donc être lue avec prudence.</li>
+          <li><b>Écarts entre le fichier de saisie et la base SPSS.</b> L'IAC diffère pour 46 participants. Les résultats liés à l'IAC changent selon la base utilisée, mais la conclusion principale sur l'IMC reste la même dans les deux cas.</li>
+          <li><b>Résidus non normaux</b> (Shapiro-Wilk, p = 0,022). Les intervalles de confiance sont à interpréter avec prudence.</li>
+          <li><b>Pas d'ajustement sur l'âge, le sexe ou le traitement antihypertenseur</b> dans les modèles du mémoire, alors qu'un tiers des participants déclare un traitement.</li>
+        </ul>
+      </section>
+
+      <section id="code">
+        <h2>Code et reproductibilité</h2>
+        <p>Le script reprend chaque tableau du mémoire, documente les corrections apportées aux données et compare ses résultats à ceux de SPSS. Les données des participants ne sont pas publiées.</p>
+        <a class="code-link" href="../code/analyse_memoire_HTA.py">
+          <code>analyse_memoire_HTA.py</code>
+          <small>Python · pandas, SciPy, statsmodels, seaborn</small>
+        </a>
+      </section>
+
+      <div class="next-case">
+        <p class="eyebrow">Étude suivante</p>
+        <a href="covid.html">Préparation du système de santé camerounais face au COVID-19</a>
+      </div>
+    </article>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Benjamin Dama</span>
+    <span><a href="mailto:damabenjamin7@gmail.com">damabenjamin7@gmail.com</a></span>
+  </div>
+</footer>
+
+<script src="../assets/js/charts.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var fr = Charts.fr;
+
+  var stades = [
+    { label: "Optimale", n: 23 }, { label: "Normale", n: 7 }, { label: "Préhypertension", n: 13 },
+    { label: "HTA grade I", n: 21 }, { label: "HTA grade II", n: 7 }, { label: "HTA grade III", n: 10 }
+  ].map(function (d) {
+    d.value = 100 * d.n / 81;
+    d.color = d.label.indexOf("HTA") === 0 ? "var(--terra)" : "var(--accent)";
+    d.tip = "<b>" + d.label + "</b><br>" + d.n + " participants sur 81 (" + fr(d.value) + " %)";
+    return d;
+  });
+  Charts.bars(document.getElementById("fig-stades"), stades, {
+    max: 32, unit: " %", ticks: [0, 10, 20, 30], labelWidth: 140, tickFmt: function (v) { return v + " %"; },
+    aria: "Répartition selon le stade de pression artérielle",
+    table: [
+      { label: "Stade", get: function (r) { return r.label; } },
+      { label: "Effectif", num: true, get: function (r) { return r.n; } },
+      { label: "%", num: true, get: function (r) { return fr(r.value); } }
+    ]
+  });
+
+  var imc = [
+    { label: "Surpoids (25 à 29,9)", hta: 14, n: 47, pas: 128.5, pad: 83.1 },
+    { label: "Obésité modérée (30 à 34,9)", hta: 13, n: 20, pas: 137.9, pad: 88.3 },
+    { label: "Obésité sévère (35 à 39,9)", hta: 6, n: 8, pas: 151.9, pad: 99.3 },
+    { label: "Obésité morbide (40 et plus)", hta: 5, n: 6, pas: 148.0, pad: 102.2 }
+  ];
+  Charts.bars(document.getElementById("fig-hta-imc"), imc.map(function (d) {
+    var v = 100 * d.hta / d.n;
+    return { label: d.label, value: v, hta: d.hta, n: d.n,
+      tip: "<b>" + d.label + "</b><br>" + d.hta + " hypertendus sur " + d.n + " (" + fr(v) + " %)" };
+  }), {
+    max: 100, unit: " %", ticks: [0, 25, 50, 75, 100], labelWidth: 200, tickFmt: function (v) { return v + " %"; },
+    aria: "Proportion d'hypertendus selon la classe d'IMC",
+    table: [
+      { label: "Classe d'IMC", get: function (r) { return r.label; } },
+      { label: "Hypertendus", num: true, get: function (r) { return r.hta; } },
+      { label: "Effectif", num: true, get: function (r) { return r.n; } },
+      { label: "%", num: true, get: function (r) { return fr(r.value); } }
+    ]
+  });
+
+  Charts.bars2(document.getElementById("fig-pa-imc"), imc.map(function (d) {
+    return { label: d.label, a: d.pas, b: d.pad, n: d.n };
+  }), {
+    max: 170, ticks: [0, 40, 80, 120, 160], labelWidth: 200,
+    aName: "PAS moyenne", bName: "PAD moyenne",
+    fmt: function (v) { return fr(v, 0); },
+    aria: "Pression artérielle moyenne selon la classe d'IMC",
+    table: [
+      { label: "Classe d'IMC", get: function (r) { return r.label; } },
+      { label: "n", num: true, get: function (r) { return r.n; } },
+      { label: "PAS (mmHg)", num: true, get: function (r) { return fr(r.a); } },
+      { label: "PAD (mmHg)", num: true, get: function (r) { return fr(r.b); } }
+    ]
+  });
+});
+</script>
+</body>
+</html>

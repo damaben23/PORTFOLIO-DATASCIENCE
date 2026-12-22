@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Non-pratique de l'allaitement maternel exclusif à Sangmélima · Benjamin Dama</title>
+<meta name="description" content="Étude cas-témoins appariée à Sangmélima : facteurs associés à la non-pratique de l'allaitement maternel exclusif. Régression logistique conditionnelle, analyse de sensibilité, limites et code Python.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/source-serif-4-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Benjamin Dama</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../#travaux" aria-current="page">Travaux</a>
+      <a href="../#parcours">Parcours</a>
+      <a class="opt" href="../#publications">Publications</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<div class="case-hero-band">
+<div class="wrap">
+  <header class="case-hero">
+    <a class="back" href="../#travaux">← Tous les travaux</a>
+    <p class="eyebrow">Étude 03 · Santé maternelle et infantile</p>
+    <h1>Facteurs associés à la non-pratique de l'allaitement maternel exclusif à Sangmélima</h1>
+    <p class="lead">Trois facteurs restent associés à la non-pratique de l'allaitement maternel exclusif, quel que soit l'échantillon apparié tiré&nbsp;: une production de lait jugée insuffisante, l'opposition de la mère à l'AME et l'absence d'expérience antérieure.</p>
+
+    <dl class="factsheet">
+      <div><dt>Type d'étude</dt><dd>Cas-témoins, appariement 1:2</dd></div>
+      <div><dt>Population</dt><dd>428 mères dans 4 formations sanitaires&nbsp;; 98 cas et 196 témoins analysés</dd></div>
+      <div><dt>Méthodes</dt><dd>Régression logistique conditionnelle par blocs, analyse de sensibilité</dd></div>
+      <div><dt>Mon rôle</dt><dd>Analyse des données issues du terrain</dd></div>
+    </dl>
+  </header>
+</div>
+</div>
+<div class="wrap">
+
+  <div class="case">
+    <nav class="toc" aria-label="Sommaire">
+      <ol>
+        <li><a href="#contexte">Contexte</a></li>
+        <li><a href="#question">Question</a></li>
+        <li><a href="#donnees">Données et méthode</a></li>
+        <li><a href="#resultats">Résultats</a></li>
+        <li><a href="#limites">Limites</a></li>
+        <li><a href="#code">Code</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+
+      <section id="contexte">
+        <h2>Contexte</h2>
+        <p>L'Organisation mondiale de la Santé recommande de nourrir l'enfant exclusivement au sein pendant ses six premiers mois. Dans la pratique, beaucoup de mères introduisent tôt de l'eau, d'autres laits ou des aliments. Comprendre ce qui distingue les mères qui n'ont pas pratiqué l'AME de celles qui l'ont pratiqué aide à cibler le conseil en consultation.</p>
+        <p>L'étude a été menée dans quatre formations sanitaires de Sangmélima, dans la région du Sud. J'ai réalisé l'analyse des données collectées sur le terrain, de l'harmonisation de la base de saisie jusqu'aux modèles.</p>
+      </section>
+
+      <section id="question">
+        <h2>Question de recherche</h2>
+        <p class="question">Quels facteurs biologiques, socio-économiques, comportementaux et liés aux soins sont associés à la non-pratique de l'allaitement maternel exclusif&nbsp;?</p>
+      </section>
+
+      <section id="donnees">
+        <h2>Données et méthode</h2>
+
+        <h3>Harmoniser deux saisies</h3>
+        <p>La base compte 428 mères&nbsp;: 213 cas (pas d'AME) et 215 témoins (AME pratiqué). Les cas et les témoins avaient été saisis séparément, avec des codages différents&nbsp;: espaces parasites, accords («&nbsp;Supérieur&nbsp;» et «&nbsp;Supérieure&nbsp;»), «&nbsp;Oui&nbsp;» saisi à la place du chiffre 1. Sans harmonisation, l'appariement sur la formation sanitaire échouait systématiquement. J'ai donc ramené chaque variable à des modalités communes avant toute analyse.</p>
+
+        <h3>Apparier, puis modéliser</h3>
+        <ul>
+          <li><b>Appariement 1:2 sans remise</b>&nbsp;: 98 cas tirés au sort, chacun associé à deux témoins de même formation sanitaire, même sexe du nourrisson et âges proches de la mère et de l'enfant. Les critères sont relâchés par paliers quand aucun témoin ne convient.</li>
+          <li><b>Régression logistique conditionnelle</b>, adaptée aux données appariées. Les variables sont analysées par blocs&nbsp;: biologique, environnemental, comportemental, organisationnel. Celles qui atteignent p &lt; 0,20 en analyse univariée, avec au moins 10 femmes exposées, entrent dans le modèle de leur bloc. Celles qui restent significatives entrent dans le modèle final.</li>
+          <li><b>Variables écartées</b>&nbsp;: le motif déclaré du choix d'allaitement, qui décrit la réponse elle-même, et la connaissance de l'AME, codée différemment chez les cas et les témoins.</li>
+          <li><b>Robustesse</b>&nbsp;: le modèle final est réestimé sur les 428 mères (régression logistique ajustée sur la formation sanitaire, le sexe et l'âge du nourrisson), puis sur 20 tirages d'appariement différents.</li>
+        </ul>
+      </section>
+
+      <section id="resultats">
+        <h2>Résultats</h2>
+
+        <h3>Trois associations stables</h3>
+        <p>Dans le modèle final, une production de lait jugée insuffisante multiplie la cote de non-pratique de l'AME par 7,9 (IC 95&nbsp;% 3,0 à 21,0). L'opposition déclarée de la mère à l'AME la multiplie par 13,0, avec un intervalle très large (1,4 à 116) car seuls 2 témoins sont dans ce cas. L'absence d'expérience antérieure d'AME, par rapport à une bonne expérience, la multiplie par 4,1 (1,4 à 12,1).</p>
+        <p>Ces trois associations se retrouvent dans l'analyse sur les 428 mères et dans chacun des 20 tirages d'appariement.</p>
+
+        <figure class="figure">
+          <h4>Odds ratios ajustés du modèle final</h4>
+          <ul class="legend">
+            <li><i class="sq" style="background:var(--accent)"></i>Échantillon apparié (n = 292)</li>
+            <li><i style="background:var(--terra)"></i>Base complète (n = 428)</li>
+          </ul>
+          <div class="chart" id="fig-forest"></div>
+          <figcaption>Échelle logarithmique. Un odds ratio supérieur à 1 indique une association avec la non-pratique de l'AME. Les facteurs en gris clair sont significatifs dans certains échantillons seulement.</figcaption>
+        </figure>
+
+        <h3>Des associations qui ne tiennent pas</h3>
+        <p>Le paludisme du post-partum et le choix du lieu d'accouchement pour des raisons financières ressortent dans le modèle final de l'échantillon présenté ici, mais pas dans tous les tirages. Je ne les retiens donc pas comme résultats.</p>
+
+        <div class="keyresult">
+          <p><b>Ce que j'en retiens.</b> Les trois facteurs stables relèvent de la perception et du vécu de la mère plus que de sa situation sociale. Ils suggèrent d'orienter le conseil vers la mise en route de la lactation et vers les mères qui n'ont jamais pratiqué l'AME. Ce sont des associations&nbsp;: l'étude ne permet pas d'affirmer que ces facteurs causent l'arrêt de l'AME.</p>
+        </div>
+      </section>
+
+      <section id="limites">
+        <h2>Limites</h2>
+        <ul>
+          <li><b>Un appariement imparfait.</b> Seules 40&nbsp;% des paires partagent la même formation sanitaire et 70&nbsp;% le même sexe du nourrisson&nbsp;: le réservoir de témoins était trop petit pour respecter tous les critères.</li>
+          <li><b>Des intervalles larges.</b> L'opposition à l'AME ne concerne que 16 cas et 2 témoins. Son odds ratio est imprécis, même si sa direction est constante.</li>
+          <li><b>Des variables proches du comportement étudié.</b> L'opposition à l'AME et la perception d'un lait insuffisant peuvent être des raisons données après coup pour expliquer le choix d'allaitement.</li>
+          <li><b>Le biais de mémoire</b> propre aux études cas-témoins, sur des événements survenus pendant la grossesse et le post-partum.</li>
+          <li><b>Des associations</b>, pas des relations de causalité.</li>
+        </ul>
+      </section>
+
+      <section id="code">
+        <h2>Code et reproductibilité</h2>
+        <p>Le script documente l'harmonisation des codages, l'appariement (graine fixée), les modèles par bloc et l'analyse de sensibilité. Les données individuelles ne sont pas publiées.</p>
+        <a class="code-link" href="../code/analyse_AME.py">
+          <code>analyse_AME.py</code>
+          <small>Python · pandas, statsmodels (ConditionalLogit)</small>
+        </a>
+      </section>
+
+      <div class="next-case">
+        <p class="eyebrow">Étude suivante</p>
+        <a href="hta.html">Pression artérielle, indices d'adiposité et métaux lourds à Kaélé</a>
+      </div>
+    </article>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Benjamin Dama</span>
+    <span><a href="mailto:damabenjamin7@gmail.com">damabenjamin7@gmail.com</a></span>
+  </div>
+</footer>
+
+<script src="../assets/js/charts.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var fr = Charts.fr;
+  var rows = [
+    { label: "Production de lait jugée insuffisante", sub: "32 cas, 9 témoins exposés", or: 7.93, lo: 3.00, hi: 20.99, or2: 10.76, lo2: 4.80, hi2: 24.12, strong: true },
+    { label: "Mère opposée à l'AME", sub: "16 cas, 2 témoins exposés", or: 12.96, lo: 1.44, hi: 116.40, or2: 15.55, lo2: 3.34, hi2: 72.39, strong: true },
+    { label: "Aucune expérience antérieure d'AME", sub: "réf. : bonne expérience", or: 4.09, lo: 1.38, hi: 12.12, or2: 5.65, lo2: 2.60, hi2: 12.27, strong: true },
+    { label: "Expérience antérieure jugée mauvaise", sub: "réf. : bonne expérience", or: 6.16, lo: 0.41, hi: 93.09, or2: 4.56, lo2: 1.08, hi2: 19.26 },
+    { label: "Paludisme du post-partum", or: 5.82, lo: 1.13, hi: 30.03, or2: 3.14, lo2: 0.94, hi2: 10.43 },
+    { label: "Pas de suivi post-partum", or: 0.52, lo: 0.21, hi: 1.29, or2: 0.69, lo2: 0.39, hi2: 1.23 },
+    { label: "Lieu d'accouchement choisi pour son coût", or: 0.11, lo: 0.02, hi: 0.67, or2: 0.14, lo2: 0.05, hi2: 0.43 }
+  ];
+  var ci = function (a, b, c) { return fr(a, 2) + " [" + fr(b, 2) + " ; " + fr(c, 2) + "]"; };
+  Charts.forest(document.getElementById("fig-forest"), rows, {
+    min: 0.01, max: 150, ticks: [0.01, 0.1, 1, 10, 100], labelWidth: 280,
+    aName: "Échantillon apparié", bName: "Base complète",
+    aria: "Odds ratios ajustés du modèle final",
+    table: [
+      { label: "Facteur", get: function (r) { return r.label; } },
+      { label: "ORa apparié [IC 95 %]", num: true, get: function (r) { return ci(r.or, r.lo, r.hi); } },
+      { label: "OR base complète [IC 95 %]", num: true, get: function (r) { return ci(r.or2, r.lo2, r.hi2); } },
+      { label: "Stable sur 20 tirages", get: function (r) { return r.strong ? "Oui" : "Non"; } }
+    ]
+  });
+});
+</script>
+</body>
+</html>
